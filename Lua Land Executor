@@ -1,0 +1,110 @@
+-- 🏝️Lua Land Hub Executor Best Fr
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "LuaLandHubExe"
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 400, 0, 250)
+frame.Position = UDim2.new(0.5, -200, 0.5, -125)
+frame.BackgroundColor3 = Color3.fromRGB(0, 102, 204)
+frame.Visible = true
+frame.Parent = gui
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 30)
+title.BackgroundTransparency = 1
+title.Text = "1Lua Land Hub Executor"
+title.TextScaled = true
+title.Font = Enum.Font.SourceSansBold
+title.TextColor3 = Color3.new(1, 1, 1)
+
+local close = Instance.new("TextButton", frame)
+close.Text = "❌"
+close.Size = UDim2.new(0, 30, 0, 30)
+close.Position = UDim2.new(1, -30, 0, 0)
+close.TextScaled = true
+close.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+close.TextColor3 = Color3.new(1, 1, 1)
+close.Font = Enum.Font.SourceSansBold
+
+local textbox = Instance.new("TextBox", frame)
+textbox.Size = UDim2.new(0.9, 0, 0, 50)
+textbox.Position = UDim2.new(0.05, 0, 0.2, 0)
+textbox.TextScaled = true
+textbox.Font = Enum.Font.SourceSans
+textbox.Text = ""
+textbox.PlaceholderText = "Enter Script..."
+textbox.TextColor3 = Color3.new(0, 0, 0)
+textbox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+textbox.ClearTextOnFocus = false
+
+local execute = Instance.new("TextButton", frame)
+execute.Text = "Execute"
+execute.Size = UDim2.new(0.42, 0, 0, 30)
+execute.Position = UDim2.new(0.05, 0, 0.5, 0)
+execute.BackgroundColor3 = Color3.fromRGB(0, 153, 255)
+execute.TextColor3 = Color3.new(1, 1, 1)
+execute.Font = Enum.Font.SourceSansBold
+execute.TextScaled = true
+
+local clear = Instance.new("TextButton", frame)
+clear.Text = "Clear"
+clear.Size = UDim2.new(0.42, 0, 0, 30)
+clear.Position = UDim2.new(0.53, 0, 0.5, 0)
+clear.BackgroundColor3 = Color3.fromRGB(255, 153, 0)
+clear.TextColor3 = Color3.new(1, 1, 1)
+clear.Font = Enum.Font.SourceSansBold
+clear.TextScaled = true
+
+local openHub = Instance.new("TextButton", frame)
+openHub.Text = "OPEN LUA LAND HUB"
+openHub.Size = UDim2.new(0.9, 0, 0, 30)
+openHub.Position = UDim2.new(0.05, 0, 0.75, 0)
+openHub.BackgroundColor3 = Color3.fromRGB(0, 204, 102)
+openHub.TextColor3 = Color3.new(1, 1, 1)
+openHub.Font = Enum.Font.SourceSansBold
+openHub.TextScaled = true
+
+local reopenButton = Instance.new("TextButton", gui)
+reopenButton.Size = UDim2.new(0, 80, 0, 35)
+reopenButton.Position = UDim2.new(0.5, -40, 0.9, 0)
+reopenButton.BackgroundColor3 = Color3.fromRGB(0, 153, 204)
+reopenButton.TextColor3 = Color3.new(1, 1, 1)
+reopenButton.Font = Enum.Font.SourceSansBold
+reopenButton.TextScaled = true
+reopenButton.Text = "OPEN!"
+reopenButton.Visible = false
+
+execute.MouseButton1Click:Connect(function()
+    local scriptText = textbox.Text
+    local success, err = pcall(function()
+        loadstring(scriptText)()
+    end)
+    if not success then
+        textbox.Text = "🔴SCRIPT NOT WORK🔴"
+    end
+end)
+
+clear.MouseButton1Click:Connect(function()
+    textbox.Text = ""
+end)
+
+openHub.MouseButton1Click:Connect(function()
+    textbox.Text = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Angelo-Gitland/Lua-Land-Hub-V6/refs/heads/main/Lua%20Land%20Hub%20V6"))()'
+end)
+
+close.MouseButton1Click:Connect(function()
+    frame.Visible = false
+    reopenButton.Visible = true
+end)
+
+reopenButton.MouseButton1Click:Connect(function()
+    frame.Visible = true
+    reopenButton.Visible = false
+end)
